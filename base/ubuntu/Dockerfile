@@ -28,7 +28,7 @@
 
 # Full base reference so one parameterized Dockerfile serves every
 # apt-based OS in images.yaml's os: map (ubuntu-noble, debian-13, ...).
-ARG OS_BASE_IMAGE=ubuntu:24.04
+ARG OS_BASE_IMAGE=ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 # hadolint ignore=DL3006
 FROM ${OS_BASE_IMAGE}
 
