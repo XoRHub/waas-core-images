@@ -22,7 +22,7 @@ runs:
       run: uv run "${{ github.action_path }}/../pipeline/generate_pipeline.py" --all --output "${RUNNER_TEMP}/matrices.json" >/dev/null
     # buildx talks to the GHA cache service directly (type=gha); this
     # exposes the endpoint + token the plain CLI cannot discover itself.
-    - uses: crazy-max/ghaction-github-runtime@v4.0.0
+    - uses: crazy-max/ghaction-github-runtime@v4.1.0
     - name: Build, smoke, push
       shell: bash
       env:
