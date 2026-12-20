@@ -14,7 +14,7 @@
 # x11-xserver-utils is exploded (only xrandr is actually used, by
 # waas-resize); fonts are dejavu-sans-fonts + xorg-x11-fonts-misc.
 
-ARG OS_BASE_IMAGE=fedora:43
+ARG OS_BASE_IMAGE=fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
 # hadolint ignore=DL3006
 FROM ${OS_BASE_IMAGE}
 
