@@ -45,8 +45,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
+# upgrade first: the base image digest lags the security pocket (glibc,
+# shadow HIGH CVEs fixed upstream but not yet in the image).
 # hadolint ignore=DL3008
 RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
     apt-get install -y --no-install-recommends \
         tigervnc-standalone-server \
         tigervnc-tools \
