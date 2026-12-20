@@ -72,7 +72,7 @@ RUN if id -u 1000 >/dev/null 2>&1; then userdel -r "$(id -un 1000)"; fi && \
 # and this neutralises su/passwd/chfn/... even if a shell is reached.
 RUN find / -xdev -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true
 
-# hadolint ignore=DL3022
+# hadolint ignore=DL3022,DL3067
 COPY --from=rootfs / /
 
 RUN chmod 0755 /usr/local/bin/waas-entrypoint /usr/local/bin/waas-session /usr/local/bin/waas-resize

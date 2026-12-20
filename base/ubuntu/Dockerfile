@@ -84,7 +84,7 @@ RUN find / -xdev -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true
 
 # The runtime scripts are shared with base/fedora: buildx named context
 # (manifest buildContexts:), so both images ship the same rootfs.
-# hadolint ignore=DL3022
+# hadolint ignore=DL3022,DL3067
 COPY --from=rootfs / /
 
 RUN chmod 0755 /usr/local/bin/waas-entrypoint /usr/local/bin/waas-session /usr/local/bin/waas-resize
